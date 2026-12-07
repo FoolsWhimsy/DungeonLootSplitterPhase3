@@ -1,0 +1,273 @@
+:root {
+    --bg: #100e17;
+    --panel: #1d1929;
+    --panel-edge: #352f4a;
+    --ink: #ece8f6;
+    --muted: #b6adcd;
+    --gold: #f2d271;
+    --danger: #ffa795;
+    --ok: #8fe3b2;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 1rem;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+}
+
+header {
+    margin-bottom: 1rem;
+}
+
+h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.6rem;
+    color: var(--gold);
+}
+
+h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.hint {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.field {
+    margin-bottom: 0.75rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #120f1c;
+    border: 1px solid var(--panel-edge);
+    border-radius: 8px;
+}
+
+input::placeholder {
+    color: #7d7595;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.btn {
+    display: inline-block;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1a1526;
+    background: var(--gold);
+    border: 1px solid #c9a94c;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-reset {
+    margin-top: 1rem;
+    color: var(--danger);
+    background: transparent;
+    border: 1px solid var(--danger);
+}
+
+@media (min-width: 768px) {
+    .split-panel .btn-reset {
+        margin-top: auto;
+    }
+}
+
+.btn-reset:not(:disabled):hover {
+    background: gray;
+}
+
+.btn:not(:disabled):hover {
+    background: #ffe49a;
+}
+
+.btn:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.message {
+    min-height: 1.4rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.9rem;
+}
+
+.message.error {
+    color: var(--danger);
+    border-left: 3px solid var(--danger);
+    padding-left: 0.5rem;
+}
+
+.message.success {
+    color: var(--ok);
+    border-left: 3px solid var(--ok);
+    padding-left: 0.5rem;
+}
+
+.loot-table {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1.4fr);
+    gap: 0.4rem;
+}
+
+#lootRows,
+.loot-row {
+    display: contents;
+}
+
+.loot-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    border-bottom: 2px solid var(--panel-edge);
+    padding-bottom: 0.25rem;
+}
+
+.loot-cell {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--panel-edge);
+}
+
+/* Only the name column may break inside a word. */
+.loot-cell:first-child {
+    overflow-wrap: anywhere;
+}
+
+.loot-row:last-child .loot-cell {
+    border-bottom: none;
+}
+
+.loot-cell .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.25rem 0.3rem;
+    font-size: 0.8rem;
+    line-height: 1.15;
+}
+
+.total-row {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--panel-edge);
+    font-size: 1rem;
+}
+
+.total-row strong {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.results {
+    margin-top: 1rem;
+}
+
+code {
+    font-family: ui-monospace, "Courier New", monospace;
+    padding: 0.1rem 0.3rem;
+    background: #120f1c;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+@media (min-width: 768px) {
+
+    body {
+        padding: 1.5rem;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "party      add-loot"
+            "loot-list  split"
+            "reflection reflection";
+        gap: 1.25rem;
+    }
+
+    .panel {
+        margin-bottom: 0;
+    }
+
+    .party { grid-area: party; }
+    .add-loot { grid-area: add-loot; }
+    .loot-list-panel { grid-area: loot-list; }
+    .split-panel { grid-area: split; }
+    .reflection { grid-area: reflection; }
+
+    .loot-list-panel,
+    .split-panel {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .loot-list-panel .total-row {
+        margin-top: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn:not(:disabled):active {
+        transform: none;
+    }
+}
+
+/* Toggled from script.js */
+.hidden {
+    display: none;
+}

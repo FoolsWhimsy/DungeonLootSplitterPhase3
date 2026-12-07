@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="Richard Hsu" name="author">
+    <!-- Javascript Link -->
+    <script src="js/script.js" defer></script>
+    <!-- CSS Link -->
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    <title>Dungeon Loot Splitter</title>
+</head>
+<body>
+    <header class="header">
+        <h1>Dungeon Loot Splitter</h1>
+    </header>
+
+    <main>
+        <!-- Creates the Party List Section -->
+        <section class="panel party" aria-labelledby="party-title">
+            <h2 id="party-title">Party Setup</h2>
+            <div class="field">
+                <label for="partySize">Number of Party Members</label>
+                <input type="number" id="partySize" name="partySize" min="1" step="1" inputmode="numeric" value="1"
+                       aria-describedby="oneOrMore" required>
+            </div>
+            <div class="hint" id="oneOrMore">Please use whole numbers of 1 or more.</div>
+        </section>
+
+        <!-- Creates the Add Loot Section -->
+        <section class="panel add-loot" aria-labelledby="add-title">
+            <h2 id="add-title">Add Loot</h2>
+            <div class="field">
+                <label for="lootName">Loot Name</label>
+                <input type="text" id="lootName" name="lootName" placeholder="Goblin Dagger" required>
+            </div>
+
+            <div class="field">
+                <label for="lootValue">Loot Value</label>
+                <input type="number" id="lootValue" name="lootValue" min="0" step="0.01" inputmode="decimal"
+                       placeholder="2.50" required>
+            </div>
+
+            <div class="field">
+                <label for="lootQuantity">Loot Quantity</label>
+                <input type="number" id="lootQuantity" name="lootQuantity" min="1" step="1" inputmode="numeric"
+                       value="1" required>
+            </div>
+
+            <button type="button" class="btn" id="addLoot">Add Loot</button>
+            <p class="message" id="lootMessage" role="status"></p>
+        </section>
+
+        <!-- Creates the Loot List Section -->
+        <section class="panel loot-list-panel" aria-labelledby="list-title">
+            <h2 id="list-title">Loot List</h2>
+            <div class="hint" id="emptyLoot">No loot added.</div>
+
+            <!-- Creates and hides the loot table -->
+            <div class="loot-table hidden" id="lootTable">
+                <div class="loot-header">Name</div>
+                <div class="loot-header">Value</div>
+                <div class="loot-header">Quantity</div>
+                <div class="loot-header">Remove</div>
+                <div id="lootRows"></div>
+            </div>
+
+            <div class="total-row hidden" id="lootListTotal">
+                <span>Total Loot:</span>
+                <span>$<strong id="lootTotal">0.00</strong></span>
+            </div>
+        </section>
+
+        <!-- Creates the Split Loot Section -->
+        <section class="panel split-panel" aria-labelledby="split-title">
+            <h2 id="split-title">Split Loot</h2>
+
+            <!-- Button can be disabled -->
+            <button type="button" class="btn" id="splitLoot" disabled>Split Loot</button>
+
+            <div class="results hidden" id="splitResults">
+                <div class="total-row"><span>Total Loot:</span><span>$<strong id="splitTotal">0.00</strong></span></div>
+                <div class="total-row"><span>Loot Per Party Member:</span><span>$<strong id="perMember">0.00</strong></span>
+                </div>
+            </div>
+            <p class="message" id="splitMessage" role="status"></p>
+
+            <button type="button" class="btn btn-reset" id="resetAll">Reset All</button>
+        </section>
+
+        <!-- Creates the Reflection Section -->
+        <section class="panel reflection" aria-labelledby="reflection-title">
+            <h2 id="reflection-title">Reflection</h2>
+            <p>Add reflection here.</p>
+        </section>
+    </main>
+</body>
+</html>
