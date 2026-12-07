@@ -109,19 +109,19 @@ button:focus-visible {
     border: 1px solid var(--danger);
 }
 
-@media (min-width: 768px) {
-    .split-panel .btn-reset {
-        margin-top: auto;
-    }
-}
-
-.btn-reset:not(:disabled):hover {
-    background: gray;
-}
-
 .btn:not(:disabled):hover {
     background: #ffe49a;
 }
+
+.btn-reset:not(:disabled):hover {
+    background: rgba(255, 167, 149, 0.18);
+    color: var(--danger);
+}
+
+
+
+
+
 
 .btn:not(:disabled):active {
     transform: translateY(1px);
@@ -210,13 +210,6 @@ button:focus-visible {
     margin-top: 1rem;
 }
 
-code {
-    font-family: ui-monospace, "Courier New", monospace;
-    padding: 0.1rem 0.3rem;
-    background: #120f1c;
-    border-radius: 4px;
-    font-size: 0.9em;
-}
 
 @media (min-width: 768px) {
 
@@ -229,6 +222,11 @@ code {
     h1 {
         font-size: 2rem;
     }
+
+    .split-panel .btn-reset {
+        margin-top: auto;
+        }
+
 
     main {
         display: grid;

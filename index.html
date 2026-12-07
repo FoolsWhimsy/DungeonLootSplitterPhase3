@@ -90,8 +90,55 @@
 
         <!-- Creates the Reflection Section -->
         <section class="panel reflection" aria-labelledby="reflection-title">
-            <h2 id="reflection-title">Reflection</h2>
-            <p>Add reflection here.</p>
+            <h2 id="reflection-title">Logic Explanation</h2>
+            <p>Apologies, after getting some medication for my ADD I was able to not turn this assignment in at the last minute, so let's do a proper breakdown of the project.
+            The loot array is keystone of this program, as all the objects, rows, lists, and all the calculations derived from it are from the loot array. When something is
+            removed via the Remove button, it checks the index of the array and clears it directly before the table rebuilds itself. Nothing displayed on the table is stored anywhere,
+            so the array remains the only source of truth.
+
+            Quantity belongs in the model because it's a lot easier to create a pile than to have separate entities. Three daggers are a stack rather than being individuals because it
+            would be a pain in the ass to remove them one at a time. The total loop multiplies rather than adds, so value * quantity is calculated in one pass and is saved properly so
+            it persists.
+
+            I got the program to sum up the costs and turn it into cents at the end because the money drifts as floating points. For example, three items at 0.10 accumulate to some
+            far number like 0.30000000000000000004 or something, so summing it up as dollars and rounding it gives exact integers that can be rounded correctly as cents. My two values
+            are totalCents and total, since the per-member calculations divides totalCents so the share and total are the same number rather than having potentially differing calculations.
+            Then, the rows are rebuilt, and finally the canSplit status is evaluated because it depends on the party reading and the list length. After that, we handle toggling the button
+            and the visibility since it keys off of canSplit. Each section proceeds in a very ordered way that relies on the previous section.
+
+            The canSplit viability is used in three places: the button's disabled state, the hidden class for the results, and the message that appears. It basically goes through verification
+            to handle any potential errors before giving the green light for go. The visibility is based on loot.length since the header row, empty message, and list total are all contingent
+            on that element.
+
+            I had to go through a lot of pain getting all those conditional logic gates to work properly. addLoot's validation branch has to return before the array can be modified. Any rejected
+            or invalid inputs never make it to the actual array, leaving it protected from mistakes. I made it so the checks are run in a specific order, reading the name and value before we read
+            the quantity so it's possible to pin down any mistakes or errors in the process. I had it so it returns null instead of 0 or NaN to distinguish an error from any valid number and
+            using focus to move to what field failed and allowing the user to see where they made a mistake. The party size has it so an invalid entry re-renders the display but doesn't
+            overwrite the stored value to give it persistence.
+
+            The variables for the memory shift and are reread and rerendered. The storage holds a static copy, like a save file but aren't reflective of the in-memory state. Any invalid inputs
+            don't even write anything due to the previous conditional guards.
+
+            After the mutation has succeeded, we save by following the push in addLoot, the splice in removeLoot, and after a party-size change. UpdateUI is never interacted with since the render
+            works off of every keystroke and that would mean saving after every character lol. Saving is only done after all the checks are completed properly. addLoot's process is to persist first,
+            then render, so a silent storage failure still allows for a page to function.
+
+            Restore is a chain of increasing trust, so each step serves as a gate that can end the process. Read the key, stop if nothing is there, parse inside to check if the string is malformed,
+            then check to see if its an object and loot is an array. After that when everything is verified and the accepted values are put onto a new array does the restore complete. One corrupted
+            entry only takes up an entry rather than the whole save, so its isolated properly and nothing from storage is reassigned. It's all rebuilt and recalculated to make sure there aren't any errors.
+            I'd like to think of a new array replacing an old one or defaulting to be clean an efficient.
+
+            Rendering comes after because restoreState doesn't draw anything so updateUI can be built from the correct state. This also means that there is only one code path that produces the interface.
+            Load, mutation, and reset end in updateUI() calls, so the page can't be assembled any other way. Since everything is rewritten from stored values during restore and the display reads the field,
+            rendering first would just bring up a wrong input.
+
+            Reset all clears variables, puts the field back to 1, wipes the key, and rerenders. It doesn't interact with saveState() since that would just recreate the key it deleted. It's just a clean slate
+            with an empty array and updateUI hides the totals and table and disables the button. Reset is a default, so reloading doesn't change anything since there's nothing left.
+
+            So the split of responsibilities buys predictability by doing five things. It reads and validates inputs, mutates the state, persists, renders, and setting up events. Everything flows down a
+            path that doesn't allow for any backtracking (listener -> mutate -> save -> render). There are exactly three calls for saveState to allow for easy pinpointing if you forget to save. Additionally,
+            since validation happens before mutation in all cases, and restore validates before rendering, there's enough logic guards that prevent invalid inputs from reaching the display. With one flow and
+            render function, the behavior for the program is very predictable. </p>
         </section>
     </main>
 </body>

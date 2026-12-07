@@ -2,7 +2,7 @@
 let loot = [];
 let partySize = 1;
 
-const STORAGE_KEY = "lootSplitterSave";
+const STORAGE_KEY = "lootSplitterState";
 
 
 // Rounds to cents to maintain accuracy and prevent drift
