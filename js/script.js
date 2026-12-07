@@ -4,6 +4,8 @@ let partySize = 1;
 
 const STORAGE_KEY = "lootSplitterSave";
 
+
+// Rounds to cents to maintain accuracy and prevent drift
 function toCents(amount) {
     return Math.round(amount * 100);
 }
